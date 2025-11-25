@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Data Pembalap</title>
+  <style>
+    :root{
+      --bg: #f7f8fb; --card: #ffffff; --muted: #6b7280;
+      --accent: #2563eb; --danger: #ef4444; --border: #e6e9ef; --radius: 8px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    body{ margin:0; background:var(--bg); padding:20px; }
+    .container{ max-width:800px; margin:0 auto; }
+    .card{ background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:24px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    
+    /* --- NAVIGASI MENU --- */
+    .nav-menu { display:flex; gap:20px; border-bottom:1px solid var(--border); margin-bottom:20px; padding-bottom:10px; }
+    .nav-link { text-decoration:none; color:var(--muted); font-weight:600; font-size:14px; padding-bottom:5px; border-bottom:2px solid transparent; transition:all 0.2s; }
+    .nav-link:hover { color: #374151; }
+    
+    /* Class Active untuk menandai halaman yang sedang dibuka */
+    .nav-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+    h1 { margin:0; font-size:20px; color:#1f2937; }
+    
+    .btn { padding:8px 14px; border-radius:6px; text-decoration:none; font-size:13px; font-weight:500; display:inline-block; cursor:pointer; }
+    .btn-primary { background:var(--accent); color:#fff; border:none; }
+    
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th { text-align: left; padding: 12px; border-bottom: 2px solid var(--border); color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+    td { padding: 12px; border-bottom: 1px solid var(--border); color: #374151; font-size: 14px; }
+    
+    .btn-edit { background: #eff6ff; color: var(--accent); border: 1px solid #bfdbfe; margin-right: 5px; }
+    .btn-delete { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+    
+    .footer { margin-top: 20px; font-size: 13px; color: var(--muted); text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      
+      <div class="nav-menu">
+        <a href="index.php?modul=pembalap" class="nav-link active">Data Pembalap</a>
+        <a href="index.php?modul=sirkuit" class="nav-link">Data Sirkuit</a>
+      </div>
+
+      <div class="header">
+          <h1>Daftar Pembalap F1</h1>
+          <a href="index.php?modul=pembalap&screen=add" class="btn btn-primary">+ Tambah Pembalap</a>
+      </div>
+      
+      <table>
+        <thead>
+            <tr>
+                <th>No</th><th>Nama</th><th>Tim</th><th>Negara</th><th>Poin</th><th>Menang</th><th style="text-align:right">Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            [TABEL_BODY]
+        </tbody>
+      </table>
+      
+      <div class="footer">Total Data: [DATA_TOTAL]</div>
+    </div>
+  </div>
+</body>
+</html>
